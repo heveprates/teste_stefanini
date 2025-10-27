@@ -18,7 +18,7 @@ npm -v
 ## Clonar e instalar
 
 ```bash
-git clone <URL_DO_REPO>
+git clone <git@github.com:heveprates/teste-stefanini.git>
 cd ecommerce
 npm i
 ```
