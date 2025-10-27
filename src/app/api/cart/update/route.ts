@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { readCart, writeCart, setQuantity } from "@/lib/repository/cartRepository";
+import { cartAssembler } from "@/lib/cartAssembler";
 
 const UpdateSchema = z.object({
     productId: z.string().min(1),
