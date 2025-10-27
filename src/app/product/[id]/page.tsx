@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useParams } from "next/navigation";
 import { ShoppingCart, ArrowLeft, Truck, ShieldCheck, Store } from "lucide-react";
 
@@ -12,7 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { Skeleton } from "@/components/ui/skeleton";
-import {calcProductPromotion} from "@/tools/calcProductPromotion";
+import { calcProductPromotion } from "@/tools/calcProductPromotion";
+import { formatMoneyValue } from "@/tools/formatMoney";
 
 export default function ProductDetailPage() {
     const params = useParams<{ id: string }>();
@@ -108,15 +108,15 @@ export default function ProductDetailPage() {
                             {hasPromotion ? (
                                 <>
                     <span className="text-2xl text-muted-foreground line-through">
-                      R$ {product.price.toFixed(2)}
+                      R$ {formatMoneyValue(product.price)}
                     </span>
                                     <span className="text-4xl font-bold text-primary">
-                      R$ {finalPrice.toFixed(2)}
+                      R$ {formatMoneyValue(finalPrice)}
                     </span>
                                 </>
                             ) : (
                                 <span className="text-4xl font-bold text-primary">
-                    R$ {finalPrice.toFixed(2)}
+                    R$ {formatMoneyValue(finalPrice)}
                   </span>
                             )}
                         </div>

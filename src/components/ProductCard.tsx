@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Product } from "@/types/product";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {calcProductPromotion} from "@/tools/calcProductPromotion";
+import { calcProductPromotion } from "@/tools/calcProductPromotion";
+import { formatMoneyValue } from "@/tools/formatMoney";
 
 interface ProductCardProps {
   product: Product;
@@ -38,15 +39,15 @@ export function ProductCard({ product }: ProductCardProps) {
             {hasPromotion ? (
               <>
                 <span className="text-sm text-muted-foreground line-through">
-                  R$ {product.price.toFixed(2)}
+                  R$ {formatMoneyValue(product.price)}
                 </span>
                 <span className="text-xl font-bold text-primary">
-                  R$ {product.promotionalPrice?.toFixed(2)}
+                  R$ {formatMoneyValue(product.promotionalPrice)}
                 </span>
               </>
             ) : (
               <span className="text-xl font-bold text-primary">
-                R$ {product.price.toFixed(2)}
+                R$ {formatMoneyValue(product.price)}
               </span>
             )}
           </div>

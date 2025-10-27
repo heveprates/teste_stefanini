@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { formatMoneyValue } from "@/tools/formatMoney";
 
 export function CartDrawer() {
   const { cart, itemCount, removeFromCart, updateQuantity, isLoading } = useCart();
@@ -62,7 +62,7 @@ export function CartDrawer() {
                           {item.product.name}
                         </h4>
                         <p className="text-sm text-primary font-semibold mt-1">
-                          R$ {price.toFixed(2)}
+                          R$ {formatMoneyValue(price)}
                         </p>
                         <div className="flex items-center gap-2 mt-2">
                           <Button
@@ -111,7 +111,7 @@ export function CartDrawer() {
                   <div className="flex justify-between text-lg font-bold">
                     <span>Total</span>
                     <span className="text-primary">
-                      R$ {cart.total.toFixed(2)}
+                      R$ {formatMoneyValue(cart.total)}
                     </span>
                   </div>
                 </div>
