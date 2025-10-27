@@ -13,7 +13,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const {hasPromotion, discount} = calcProductPromotion(product);
 
   return (
-    <Link href={`/product/${product.id}`}>
+    <Link href={`/product/${product.id}`} prefetch={false}>
       <Card className="overflow-hidden transition-all hover:shadow-lg cursor-pointer">
         <div className="relative aspect-square overflow-hidden bg-muted">
           <img
